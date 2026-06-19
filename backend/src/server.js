@@ -1,8 +1,10 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const connectDB = require("./config/db");
 
 const healthRoutes = require("./routes/healthRoutes");
+const templateRoutes = require("./routes/templateRoutes");
 
 const app = express();
 
@@ -12,6 +14,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/health", healthRoutes);
+app.use("/api/templates", templateRoutes);
 
 
 // Home Route
@@ -24,6 +27,10 @@ app.get("/", (req, res) => {
 // Server Port
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+// Connection To DB
+connectDB();
+
+//Start Server
+  app.listen(PORT, () => {
   console.log(`✅ Server running on http://localhost:${PORT}`);
 });
